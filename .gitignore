@@ -12,3 +12,9 @@ wheels/
 # Jupyter
 .ipynb_checkpoints/
 docs/assets/
+
+# Lời giải mẫu, chỉ giữ trên máy
+loi_giai/
+
+# Mô hình đã lưu
+*.pt
