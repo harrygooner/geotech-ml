@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import json
 import re
+import sys
 from pathlib import Path
 
 GOC = next(p for p in Path(__file__).resolve().parents if (p / "pyproject.toml").exists())
@@ -26,6 +27,7 @@ def dem(duong_dan: Path) -> tuple[int, int]:
 
 
 def main() -> None:
+    sys.stdout.reconfigure(errors="replace")  # terminal Windows cũ có thể không in được mọi ký tự
     for duong_dan in sorted((GOC / "notebooks").glob("[0-9][0-9]_*.ipynb")):
         dat, tong = dem(duong_dan)
         if tong:
